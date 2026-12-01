@@ -6,6 +6,43 @@ import { useInView } from "@/hooks/useInView";
 export default function Contact() {
   const { ref, visible } = useInView(0.1);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("submitting");
+    setFeedback("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        const fieldError = data?.details
+          ? Object.values(data.details).flat().find(Boolean)
+          : null;
+        setStatus("error");
+        setFeedback(
+          (typeof fieldError === "string" && fieldError) ||
+            data?.error ||
+            "Could not send your enquiry. Please check your details."
+        );
+        return;
+      }
+
+      setStatus("success");
+      setFeedback("Thank you. Your enquiry has been received.");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+      setFeedback("Network error. Please try again.");
+    }
+  }
 
   return (
     <section id="contact" className="bg-charcoal py-28 md:py-40">
@@ -68,7 +105,7 @@ export default function Contact() {
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-8" onSubmit={handleSubmit}>
             {(["name", "email"] as const).map((field) => (
               <div key={field}>
                 <label className="block text-[9px] tracking-[0.25em] text-stone mb-3">
@@ -76,6 +113,7 @@ export default function Contact() {
                 </label>
                 <input
                   type={field === "email" ? "email" : "text"}
+                  required
                   value={form[field]}
                   onChange={(e) => setForm((f) => ({ ...f, [field]: e.target.value }))}
                   className="w-full bg-transparent border-b border-stone pb-3 text-ivory text-sm focus:outline-none focus:border-terracotta transition-colors"
@@ -89,17 +127,30 @@ export default function Contact() {
               </label>
               <textarea
                 rows={5}
+                required
+                minLength={10}
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 className="w-full bg-transparent border-b border-stone pb-3 text-ivory text-sm focus:outline-none focus:border-terracotta transition-colors resize-none"
                 style={{ fontWeight: 300 }}
               />
             </div>
+            {feedback && (
+              <p
+                role="status"
+                className={`text-xs ${
+                  status === "error" ? "text-red-400" : "text-terracotta"
+                }`}
+              >
+                {feedback}
+              </p>
+            )}
             <button
               type="submit"
-              className="mt-4 px-10 py-4 border border-terracotta text-terracotta text-[10px] tracking-[0.25em] hover:bg-terracotta hover:text-ivory transition-all duration-300"
+              disabled={status === "submitting"}
+              className="mt-4 px-10 py-4 border border-terracotta text-terracotta text-[10px] tracking-[0.25em] hover:bg-terracotta hover:text-ivory transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              SEND ENQUIRY
+              {status === "submitting" ? "SENDING..." : "SEND ENQUIRY"}
             </button>
           </form>
         </div>

@@ -94,6 +94,23 @@
 }
 
 @layer components {
+  .admin-shell { display: flex; background: #f4efe6; }
+  .admin-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 5; display: flex; width: 248px; flex-direction: column; border-right: 1px solid #ded5c8; background: #faf8f3; padding: 30px 24px 24px; }
+  .admin-main { min-width: 0; width: calc(100% - 248px); margin-left: 248px; }
+  .admin-login { background: radial-gradient(ellipse at 80% 10%, #e8e0d0 0, transparent 38%), #f4efe6; }
+  .admin-input { display: block; width: 100%; border: 1px solid #ded5c8; background: #fffefa; padding: 12px 13px; color: #1c1814; outline: none; font-size: 14px; letter-spacing: normal; text-transform: none; }
+  .admin-input:focus { border-color: #b85c38; box-shadow: 0 0 0 1px #b85c38; }
+  .admin-tab { position: relative; padding: 0 0 14px; color: #7a6e62; }
+  .admin-tab.active { color: #1c1814; }
+  .admin-tab.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: #b85c38; content: ""; }
+  @media (max-width: 760px) {
+    .admin-shell { display: block; }
+    .admin-sidebar { position: relative; inset: auto; width: 100%; height: auto; flex-direction: row; align-items: center; gap: 14px; padding: 14px 20px; }
+    .admin-sidebar > p, .admin-sidebar > div:first-of-type, .admin-sidebar > div:nth-of-type(2) { display: none; }
+    .admin-sidebar > div:last-child { margin: 0 0 0 auto; border: 0; padding: 0; text-align: right; }
+    .admin-main { width: 100%; margin-left: 0; }
+  }
+
   /* Image zoom on hover */
   .artwork-img {
     transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);

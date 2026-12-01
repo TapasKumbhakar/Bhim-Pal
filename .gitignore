@@ -26,6 +26,11 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# local SQLite databases
+/prisma/*.db
+/prisma/*.db-journal
+/src/generated/prisma/
+
 # vercel
 .vercel
 
