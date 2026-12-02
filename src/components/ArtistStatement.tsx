@@ -6,7 +6,7 @@ export default function ArtistStatement() {
   const { ref, visible } = useInView(0.2);
 
   return (
-    <section className="bg-ivory py-32 md:py-52">
+    <section className="bg-ivory py-20 md:py-32">
       <div ref={ref} className="max-w-5xl mx-auto px-6 text-center">
         <span
           className={`section-rule mx-auto mb-12 transition-all duration-1000 ${
