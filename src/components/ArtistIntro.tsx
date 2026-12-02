@@ -20,7 +20,7 @@ export default function ArtistIntro() {
         >
           <div className="overflow-hidden relative" style={{ aspectRatio: "3/4" }}>
             <Image
-              src="/images/portrait.jfif"
+              src="/images/artistImage.jpeg"
               alt="Bhim Pal, sculptor"
               fill
               className="object-cover artwork-img"
